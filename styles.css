@@ -1734,3 +1734,144 @@ footer strong { color: var(--gold-bright); }
   .article-page { padding: 22px 18px; border-radius: 10px; }
   .button { min-height: 46px; }
 }
+
+/* ============================================================
+   QICHUAN GRAY + GOLD THEME (2026-12-02)
+   奇川风灰阶为底 + 金字：深灰阶框架、克制金线，长文正文保留浅底。
+   全部为末尾覆盖层；不改结构、不改动效、不改正文与 SEO。
+   ============================================================ */
+:root {
+  --qc-bg: #1c1d1f;
+  --qc-bg-soft: #26272a;
+  --qc-surface: #27282b;
+  --qc-surface-2: #212225;
+  --qc-ink: #e6e3dc;
+  --qc-muted: #a7a6a2;
+  --qc-line: rgba(201, 169, 106, .22);
+  --qc-gold: #c9a96a;
+  --qc-gold-bright: #e8ce92;
+  --qc-gold-dim: #9a8356;
+  --red: var(--qc-gold);
+  --red-dark: var(--qc-gold-bright);
+  --ink: var(--qc-ink);
+  --muted: var(--qc-muted);
+  --line: var(--qc-line);
+  --paper: var(--qc-bg);
+  --warm: var(--qc-bg-soft);
+  --gold: var(--qc-gold);
+  --gold-bright: var(--qc-gold-bright);
+  --gold-dim: var(--qc-gold-dim);
+  --surface: var(--qc-surface);
+  --surface-2: var(--qc-surface-2);
+  --shadow-dark: 0 14px 34px rgba(0, 0, 0, .30);
+}
+body { color: var(--qc-ink); background: var(--qc-bg); }
+::selection { color: var(--qc-bg); background: var(--qc-gold-bright); }
+.site-header {
+  background: rgba(28, 29, 31, .94);
+  border-bottom: 1px solid var(--qc-line);
+}
+.brand-mark { color: var(--qc-bg); background: linear-gradient(135deg, #e8ce92, #b8893f); }
+nav { color: var(--qc-muted); }
+nav a:hover, .tool-links a:hover strong { color: var(--qc-gold-bright); }
+h1, h2, h3 { color: var(--qc-gold-bright); }
+.eyebrow, dt, .contact-label, .breadcrumb a, .account-links a,
+.media-qr-card strong, .qr-card strong, .publication-list article strong,
+.publication-link-list strong, .presence-points span, .scenario-list span,
+.experience-grid span, .method-steps span { color: var(--qc-gold); }
+section.band, .band { background: var(--qc-surface-2); }
+.hero-method, .presence-points, .scenario-list, .method-steps article,
+.service-grid article, .experience-grid article, .publication-list article,
+.publication-card, .publication-links, .fit-list article, .media-tag-grid article,
+.media-process-grid article, .media-bio-grid article, .author-entity, .qr-card,
+details, .related-links a, .topic-grid a, .media-qr-card, .account-links,
+.compare-table, .publication-link-list a {
+  color: var(--qc-ink);
+  background: var(--qc-surface);
+  border-color: var(--qc-line);
+}
+.hero-method { border-left-color: var(--qc-gold); }
+.service-grid article:first-child, .fit-note, .credential-mini, .main-contact-card {
+  color: #f2efe9;
+  background: linear-gradient(150deg, #343431, #242426 70%);
+  border-color: rgba(201, 169, 106, .30);
+}
+.service-grid p, .experience-grid p, .fit-list p, .method-steps p,
+.tool-links span, .article-row span:last-child, .breadcrumb, .article-byline,
+.publication-note, .account-links span, figcaption, .media-portrait figcaption,
+.article-source, .section-heading > p:last-child, .hero-method,
+.presence-copy p, .publication-intro p, .publication-links-intro,
+.contact-lead, .contact-intro ol, .credential-list dd, details p {
+  color: var(--qc-muted);
+}
+.experience-section, .enterprise-section, .method-section, .presence-section,
+.credentials-section, .media-hero, .contact-section { background: transparent; }
+.experience-grid, .experience-grid article { background: var(--qc-surface); border-color: var(--qc-line); }
+.publication-label, .article-meta, .publication-link-list span { color: #8fb8a6; }
+.button { transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), border-color .2s var(--ease-out); }
+.button.primary {
+  color: var(--qc-bg);
+  background: linear-gradient(135deg, #e8ce92, #b8893f);
+  border-color: #e8ce92;
+  box-shadow: 0 10px 24px rgba(201, 169, 106, .16);
+}
+.button.secondary {
+  color: var(--qc-gold-bright);
+  background: rgba(201, 169, 106, .06);
+  border-color: rgba(201, 169, 106, .52);
+}
+.button.secondary:hover { background: rgba(201, 169, 106, .12); }
+.tool-links { border-top-color: var(--qc-line); }
+.tool-links a { border-bottom-color: var(--qc-line); }
+.article-row, .credential-list div { border-color: var(--qc-line); }
+.publication-link-list { background: var(--qc-line); border-color: var(--qc-line); }
+.publication-card figure { background: var(--qc-surface-2); border-color: var(--qc-line); }
+.media-qr-card img, .qr-card img { background: #fff; }
+.main-contact-card .contact-label { color: #e8c990; }
+.phone-link { color: #f2efe9; }
+footer { color: var(--qc-muted); background: #151617; border-top: 1px solid var(--qc-line); }
+footer a { color: var(--qc-gold); }
+footer strong { color: var(--qc-gold-bright); }
+.compare-table th, .compare-table td { border-bottom-color: var(--qc-line); }
+.compare-table thead th {
+  color: var(--qc-bg);
+  background: linear-gradient(135deg, #e8ce92, #b8893f);
+}
+.compare-table tbody th { color: var(--qc-gold); }
+.compare-table tbody tr:nth-child(even) { background: var(--qc-surface-2); }
+.compare-table caption { color: var(--qc-muted); }
+.prose code, .article-lead code, .hero-copy code, .topic-grid code {
+  color: var(--qc-gold-bright);
+  background: var(--qc-surface-2);
+  border-color: var(--qc-line);
+}
+/* 长文正文仍为浅底深字，沿用原局部变量，不受灰阶框架覆盖 */
+.article-page, .prose, .source-note, .author-entity .prose > p:first-of-type {
+  --red: #8d1a26;
+  --red-dark: #64111a;
+  --ink: #202124;
+  --muted: #646464;
+  --line: #ded8d1;
+  --paper: #ffffff;
+  --warm: #f6f3ed;
+  --green: #2f5f54;
+  --gold: #a97933;
+  --gold-bright: #64111a;
+  color: #202124;
+}
+.article-page { background: #fff; border-color: rgba(201, 169, 106, .16); }
+.article-page h1, .article-page h2, .article-page h3,
+.prose h2, .prose h3 { color: #64111a; }
+.article-lead, .source-note, .author-entity .prose > p:first-of-type {
+  color: #202124; background: #f6f3ed; border-color: #ded8d1;
+}
+.related-links a { color: #a97933; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .button:hover { transform: none; }
+}
