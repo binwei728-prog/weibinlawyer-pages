@@ -1875,3 +1875,111 @@ footer strong { color: var(--qc-gold-bright); }
   }
   .button:hover { transform: none; }
 }
+
+/* ============================================================
+   UNIFIED GRAY + GOLD READABILITY FIX (2026-12-02)
+   用户要求「保持完全统一的风格」：内页阅读区、卡片、表单全部
+   同为深灰阶底＋金字/浅字，取消白色正文卡与深红小标题。
+   ============================================================ */
+:root {
+  --qc-bg: #1c1d1f;
+  --qc-surface: #27282b;
+  --qc-surface-2: #212225;
+  --qc-line: rgba(201, 169, 106, .24);
+  --qc-ink: #e8e5de;
+  --qc-muted: #b9b7b1;
+  --qc-gold: #c9a96a;
+  --qc-gold-bright: #e8ce92;
+}
+html, body { background: var(--qc-bg) !important; color: var(--qc-ink) !important; }
+body:not(.home-page) section.section,
+body:not(.home-page) article.section,
+body:not(.home-page) .band,
+.prose, .source-note, .article-lead, .privacy-note {
+  background: var(--qc-bg) !important;
+  background-image: none !important;
+  color: var(--qc-ink) !important;
+}
+.article-page {
+  background: var(--qc-surface) !important;
+  background-image: none !important;
+  border-color: var(--qc-line) !important;
+  color: var(--qc-ink) !important;
+}
+/* 正文与卡片内所有普通文字统一浅色 */
+.prose p, .prose li, .prose ul, .prose ol, .prose blockquote,
+.prose dd, .prose dt, .prose td, .prose th, .prose caption,
+.prose div, .prose span, .article-page p, .article-page li,
+.article-page ul, .article-page ol, .article-page dd, .article-page dt,
+.article-page td, .article-page th, .article-page div, .article-page span,
+.section-heading > p, .section-head > p, .publication-note,
+.article-byline, .article-source, figcaption, label, .field label, .field > span,
+.privacy-note, .hero-method, .presence-copy p, .publication-intro p,
+.contact-lead, .contact-intro ol, .credential-list dd, details p {
+  color: var(--qc-ink) !important;
+}
+/* 次级信息可读但不抢主文字 */
+.section-heading > p:last-child, .section-head > p:last-child,
+.article-byline, .article-source, figcaption, .publication-note,
+.privacy-note, .article-row span:last-child, .article-meta,
+.source-note, .hero-bio, .tool-links span {
+  color: var(--qc-muted) !important;
+}
+/* 标题与强调统一金色 */
+h1, h2, h3, h4, h5, h6,
+.prose h1, .prose h2, .prose h3, .prose h4,
+.article-page h1, .article-page h2, .article-page h3, .article-page h4,
+.service-grid article h3, .experience-grid article h3,
+.article-row strong, .related-links a strong, .topic-grid a strong,
+.publication-list article strong, .publication-link-list strong,
+.media-qr-card strong, .qr-card strong, dt, .contact-label,
+.compare-table tbody th, .eyebrow, .publication-label,
+.experience-grid article > span, .method-steps span,
+.presence-points span, .scenario-list span,
+.prose strong, .prose b, .article-page strong, .article-page b {
+  color: var(--qc-gold-bright) !important;
+}
+a, a:link, a:visited, .text-link, .button.secondary {
+  color: var(--qc-gold-bright) !important;
+}
+a:hover { color: #f5e4b8 !important; }
+.button.primary, .button.primary span, .button.primary strong {
+  color: var(--qc-bg) !important;
+}
+/* 卡片与阅读容器：同底同框 */
+.service-grid article, .experience-grid article, .publication-list article,
+.publication-card, .publication-links, .fit-list article,
+.media-tag-grid article, .media-process-grid article, .media-bio-grid article,
+.author-entity, .qr-card, details, .related-links a, .topic-grid a,
+.media-qr-card, .account-links, .compare-table, .publication-link-list a,
+.article-row, .credential-list div, .profile-layout, .home-card-grid .article-row,
+.hero-method, .presence-points, .scenario-list, .method-steps article,
+.service-grid article:first-child, .fit-note, .credential-mini, .main-contact-card {
+  background: var(--qc-surface) !important;
+  background-image: none !important;
+  border-color: var(--qc-line) !important;
+  color: var(--qc-ink) !important;
+}
+/* 表单：深色输入、浅色标签 */
+input, textarea, select {
+  color: var(--qc-ink) !important;
+  background: var(--qc-surface-2) !important;
+  border: 1px solid var(--qc-line) !important;
+}
+input::placeholder, textarea::placeholder { color: #8f8e89 !important; }
+/* 首页「更多」下拉菜单同底 */
+.more-nav nav {
+  background: var(--qc-surface) !important;
+  border-color: var(--qc-line) !important;
+}
+.more-nav nav a { color: var(--qc-ink) !important; }
+
+/* 收尾：金色底上的金字改为透明底/深灰底 */
+.prose p, .article-page p, .prose span, .article-page span,
+.prose strong, .article-page strong, .prose b, .article-page b {
+  background: transparent !important;
+}
+.experience-grid article > span {
+  background: var(--qc-surface-2) !important;
+  border: 1px solid var(--qc-line) !important;
+}
