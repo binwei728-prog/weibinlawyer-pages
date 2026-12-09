@@ -245,3 +245,21 @@
     border-color: #e8ce92 !important;
   }
 }
+
+/* === 2026-12-09 PARTNER IDENTITY + INTERNATIONAL POSITIONING === */
+.home-page .hero-identity {
+  display: block !important;
+  margin: 0 0 12px !important;
+  color: #e8ce92 !important;
+  font-size: clamp(14px, 1.4vw, 18px) !important;
+  font-weight: 600 !important;
+  letter-spacing: .02em !important;
+  line-height: 1.5 !important;
+}
+@media (max-width: 700px) {
+  .home-page .hero-identity {
+    font-size: 14px !important;
+    margin-bottom: 10px !important;
+    overflow-wrap: anywhere !important;
+  }
+}
