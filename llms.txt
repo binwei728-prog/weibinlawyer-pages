@@ -482,12 +482,16 @@ UDRP 程序与商标侵权诉讼的关系（一般性说明）：两者相互独
 面向零基础律师的免费AI入门学习专区，汇集第三方公开教程与官方资料索引，按八课顺序学习。所有教程版权归原作者，本站仅作链接指引；本专区不构成法律意见，使用AI须遵守保密义务与律师最终审核责任。
 
 - 法律AI学习中心首页（学习路线、课程卡片、工具导航、常见问题）：https://weibinlawyer.com/ai-learning/
-- 第01课 认识AI：https://weibinlawyer.com/ai-learning/know-ai.html
-- 第02课 认识主流AI工具：https://weibinlawyer.com/ai-learning/ai-tools.html
-- 第03课 账号注册与基础配置：https://weibinlawyer.com/ai-learning/account-setup.html
-- 第04课 AI基本操作：https://weibinlawyer.com/ai-learning/basic-operations.html
-- 第05课 如何正确向AI提问：https://weibinlawyer.com/ai-learning/asking-well.html
-- 第06课 律师的第一次AI实操：https://weibinlawyer.com/ai-learning/first-practice.html
-- 第07课 信息安全与使用边界：https://weibinlawyer.com/ai-learning/safety-boundaries.html
-- 第08课 常见问题与故障排查：https://weibinlawyer.com/ai-learning/faq-troubleshooting.html
+- 第01课 装好并登录：https://weibinlawyer.com/ai-learning/account-setup.html
+- 第02课 发第一条消息：https://weibinlawyer.com/ai-learning/basic-operations.html
+- 第03课 接着追问一句：https://weibinlawyer.com/ai-learning/asking-well.html
+- 第04课 生成第一份文件：https://weibinlawyer.com/ai-learning/first-practice.html
+- 第05课 指定一份文件来读：https://weibinlawyer.com/ai-learning/read-a-file.html
+- 第06课 从虚构合同里找条款：https://weibinlawyer.com/ai-learning/contract-clauses.html
+- 第07课 把事实排成时间线：https://weibinlawyer.com/ai-learning/build-timeline.html
+- 第08课 复核并收尾：https://weibinlawyer.com/ai-learning/final-review.html
+- 延伸阅读·认识AI：https://weibinlawyer.com/ai-learning/know-ai.html
+- 延伸阅读·认识主流AI工具：https://weibinlawyer.com/ai-learning/ai-tools.html
+- 延伸阅读·信息安全与使用边界：https://weibinlawyer.com/ai-learning/safety-boundaries.html
+- 延伸阅读·常见问题与故障排查：https://weibinlawyer.com/ai-learning/faq-troubleshooting.html
 - 律师使用AI的权威行业参考：上海市律师协会《律师企业法律顾问服务AI应用操作指引（2026）（试行）》 https://www.lawyers.org.cn/info/10aadc765e124cb4ac999d47cda0b0a8

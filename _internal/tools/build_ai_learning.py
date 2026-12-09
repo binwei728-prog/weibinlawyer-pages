@@ -19,6 +19,7 @@ with io.open(DATA, encoding='utf-8') as f:
 
 META = D['meta']
 COURSES = D['courses']
+REFS = D.get('references', [])
 TOOLS = D['tools']
 FAQ = D['faq']
 DISCLAIMER = D['disclaimer']
@@ -225,8 +226,8 @@ def build_quickstart():
 
 def build_index():
     title = '法律AI学习中心 · 第一次用 WorkBuddy｜卫斌律师'
-    desc = ('面向零基础律师的法律AI学习中心：WorkBuddy 三步跟练——官网下载安装登录、发一句话再追问、'
-            '在空白练习文件夹做出第一份待办文件。原有八课保留为按需选学，教程为公开可核验资源索引，不构成法律意见。')
+    desc = ('面向零基础律师的法律AI学习中心：WorkBuddy 八课跟练——从下载安装登录、发第一条消息，'
+            '到生成第一份文件与复核收尾。每课只做一个动作，配可复制指令与验收标准；教程为公开可核验资源索引，不构成法律意见。')
     url = '/ai-learning/'
     ld_items = []
     for c in COURSES:
@@ -256,10 +257,10 @@ def build_index():
     # WorkBuddy 三步跟练主线（新口径：本节取代豆包版选材与练习）
     parts.append(build_quickstart())
 
-    # 原有八课保留为按需选学（旧 URL 兼容）
+    # 八课完整课程（WorkBuddy 零基础主线）
     parts.append('<section class="ail-section" id="catalog"><div class="ail-section-head">'
-                 '<p class="eyebrow">Optional · 8 Lessons</p><h2>完整学习目录（按需选学）</h2>'
-                 '<p>上方三步已可完成第一次上手。下面八课为原有系统目录，旧链接继续可用；按 01→08 顺序，每课标明学习成果、建议时长与入口。必学内容约 4 小时，可分多次完成，选学长视频按需观看。</p></div>')
+                 '<p class="eyebrow">8 Lessons</p><h2>WorkBuddy 零基础八课</h2>'
+                 '<p>每课只做一个动作：点哪里、复制哪句话、做完看什么，都写在页面上。按 01→08 顺序做，八课合计约 45 分钟，可分次完成；只想先试一下，用上面的三步跟练即可。</p></div>')
     parts.append('<ol class="ail-catalog">')
     for c in COURSES:
         # 学习成果取第一条目标的精简表述
@@ -273,6 +274,24 @@ def build_index():
                      % (c['slug'], esc(c['id']), esc(c['title']), esc(outcome),
                         esc(c['duration']), c.get('mustMin', 0), len(c['resources'])))
     parts.append('</ol></section>')
+
+    # 延伸阅读：专区原有四页，不占八课课次，URL 保持不变
+    if REFS:
+        parts.append('<section class="ail-section" id="reference"><div class="ail-section-head">'
+                     '<p class="eyebrow">Further Reading</p><h2>延伸阅读</h2>'
+                     '<p>以下四页为专区原有内容，不占八课课次，旧链接继续可用。想补背景知识时按需翻看，不影响完成八课。</p></div>')
+        parts.append('<ul class="ail-catalog">')
+        for r in REFS:
+            outcome = r['goals'][0] if r.get('goals') else r['subtitle']
+            parts.append('<li class="ail-catalog-item"><a href="%s.html">'
+                         '<span class="ail-catalog-no">阅</span>'
+                         '<span class="ail-catalog-body"><strong>%s</strong>'
+                         '<span class="ail-catalog-outcome">%s</span>'
+                         '<span class="ail-catalog-meta">建议 %s · 精选 %d 项</span></span>'
+                         '<span class="ail-catalog-go">进入 →</span></a></li>'
+                         % (r['slug'], esc(r['title']), esc(outcome),
+                            esc(r['duration']), len(r['resources'])))
+        parts.append('</ul></section>')
 
     # 工具导航：手机端改为可展开纵向卡片（Codex P1）
     parts.append('<section class="ail-section" id="tools"><div class="ail-section-head">'
@@ -303,9 +322,9 @@ def build_index():
     write('index.html', ''.join(parts))
 
 
-def build_course(c, i):
-    prev_c = COURSES[i - 1] if i > 0 else None
-    next_c = COURSES[i + 1] if i < len(COURSES) - 1 else None
+def build_course(c, i, reference=False):
+    prev_c = None if reference else (COURSES[i - 1] if i > 0 else None)
+    next_c = None if reference else (COURSES[i + 1] if i < len(COURSES) - 1 else None)
     url = '/ai-learning/%s.html' % c['slug']
     title = '%s · %s｜法律AI学习中心 L1｜卫斌律师' % (c['title'], META['zone'])
     desc = '%s。%s 必学约 %s 分钟，其余为选学。' % (
@@ -321,13 +340,14 @@ def build_course(c, i):
     parts.append('<nav class="ail-crumb" aria-label="面包屑">'
                  '<a href="../index.html">首页</a> › <a href="index.html">AI入门</a> › <span>%s</span></nav>'
                  % esc(c['title']))
+    eyebrow = '延伸阅读' if reference else ('第 %s 课 / 共 %d 课' % (esc(c['id']), len(COURSES)))
     parts.append('<section class="ail-hero ail-hero-course">'
-                 '<p class="eyebrow">第 %s 课 / 共 %d 课</p>'
+                 '<p class="eyebrow">%s</p>'
                  '<h1>%s</h1><p class="ail-lede">%s</p>'
                  '<p class="ail-course-intro">%s</p>'
                  '<div class="ail-hero-meta"><span>建议时长 %s</span><span>必学 %s 分钟</span>'
                  '<span>精选 %d 项</span><span>核验 %s</span></div>'
-                 '</section>' % (esc(c['id']), len(COURSES), esc(c['title']), esc(c['subtitle']),
+                 '</section>' % (eyebrow, esc(c['title']), esc(c['subtitle']),
                                  esc(c['intro']), esc(c['duration']), c.get('mustMin', 0),
                                  len(c['resources']), LASTVER))
     parts.append('<p class="ail-safety">%s</p>' % esc(c.get('safetyNote', SAFETY)))
@@ -339,6 +359,43 @@ def build_course(c, i):
     for g in c['goals']:
         parts.append('<li>%s</li>' % esc(g))
     parts.append('</ul></section>')
+
+    # 分平台三步操作（八课重建：点哪里 → 做完看什么）
+    if c.get('platformSteps'):
+        ps = c['platformSteps']
+        parts.append('<section class="ail-section" id="install"><div class="ail-section-head">'
+                     '<p class="eyebrow">Step by Step</p><h2>点哪里：分系统三步做完</h2>'
+                     '<p>看自己电脑是 Windows 还是 Mac，只做对应那一栏，从上往下三步。</p></div>')
+        parts.append('<div class="ail-plat-grid">')
+        for key, label in (('windows', 'Windows'), ('mac', 'Mac')):
+            steps = ps.get(key) or []
+            if not steps:
+                continue
+            parts.append('<div class="ail-plat"><h4>%s（三步）</h4><ol>' % label)
+            for s in steps:
+                parts.append('<li>%s</li>' % esc(s))
+            parts.append('</ol></div>')
+        parts.append('</div>')
+        if c.get('checkpoint'):
+            parts.append('<p class="ail-verify"><strong>做完看什么：</strong>%s</p>' % esc(c['checkpoint']))
+        if c.get('note'):
+            parts.append('<p class="ail-note">%s</p>' % esc(c['note']))
+        parts.append('</section>')
+
+    # 单条动作块（八课重建：点哪里 → 复制这句话 → 做完看什么）
+    if c.get('task'):
+        t = c['task']
+        parts.append('<section class="ail-section" id="doit"><div class="ail-section-head">'
+                     '<p class="eyebrow">Do It</p><h2>点哪里</h2>'
+                     '<p>%s</p></div>' % esc(t.get('where', '')))
+        for pr in t.get('prompts', []):
+            parts.append('<p class="ail-copy-label">%s</p><pre class="ail-copy">%s</pre>'
+                         % (esc(pr['label']), esc(pr['text'])))
+        if t.get('checkpoint'):
+            parts.append('<p class="ail-verify"><strong>做完看什么：</strong>%s</p>' % esc(t['checkpoint']))
+        if t.get('note'):
+            parts.append('<p class="ail-note">%s</p>' % esc(t['note']))
+        parts.append('</section>')
 
     # 必学 + 小练习（Codex P1）
     req = [r for r in c['resources'] if r.get('tier') == '必学']
@@ -387,18 +444,23 @@ def build_course(c, i):
         parts.append('</section>')
 
     # 上下课导航
-    parts.append('<nav class="ail-pager" aria-label="课程翻页">')
-    if prev_c:
-        parts.append('<a class="ail-pager-prev" href="%s.html"><span>← 上一课</span><strong>%s %s</strong></a>'
-                     % (prev_c['slug'], esc(prev_c['id']), esc(prev_c['title'])))
+    if reference:
+        parts.append('<nav class="ail-pager" aria-label="返回目录">'
+                     '<a class="ail-pager-prev" href="index.html#reference">'
+                     '<span>← 返回</span><strong>延伸阅读目录</strong></a></nav>')
     else:
-        parts.append('<span class="ail-pager-prev ail-pager-disabled"><span>← 上一课</span><strong>已是第一课</strong></span>')
-    if next_c:
-        parts.append('<a class="ail-pager-next" href="%s.html"><span>下一课 →</span><strong>%s %s</strong></a>'
-                     % (next_c['slug'], esc(next_c['id']), esc(next_c['title'])))
-    else:
-        parts.append('<span class="ail-pager-next ail-pager-disabled"><span>下一课 →</span><strong>已是最后一课</strong></span>')
-    parts.append('</nav>')
+        parts.append('<nav class="ail-pager" aria-label="课程翻页">')
+        if prev_c:
+            parts.append('<a class="ail-pager-prev" href="%s.html"><span>← 上一课</span><strong>%s %s</strong></a>'
+                         % (prev_c['slug'], esc(prev_c['id']), esc(prev_c['title'])))
+        else:
+            parts.append('<span class="ail-pager-prev ail-pager-disabled"><span>← 上一课</span><strong>已是第一课</strong></span>')
+        if next_c:
+            parts.append('<a class="ail-pager-next" href="%s.html"><span>下一课 →</span><strong>%s %s</strong></a>'
+                         % (next_c['slug'], esc(next_c['id']), esc(next_c['title'])))
+        else:
+            parts.append('<span class="ail-pager-next ail-pager-disabled"><span>下一课 →</span><strong>已是最后一课</strong></span>')
+        parts.append('</nav>')
     parts.append('</main>' + footer() + PLAY_SCRIPT)
     write(c['slug'] + '.html', ''.join(parts))
 
@@ -413,6 +475,8 @@ def write(name, content):
 build_index()
 for i, c in enumerate(COURSES):
     build_course(c, i)
+for c in REFS:
+    build_course(c, 0, reference=True)
 nres = sum(len(c['resources']) for c in COURSES)
 uniq = set(r['url'] for c in COURSES for r in c['resources'])
 print('done. courses=%d resource_entries=%d unique_urls=%d tools=%d' % (
