@@ -12,7 +12,7 @@ ZONE = os.path.join(ROOT, 'ai-learning')
 DATA = os.path.join(ZONE, 'data', 'courses.json')
 BASE = 'https://weibinlawyer.com'
 LASTVER = '2026-12-09'
-CSSVER = '20261209-l1-r2'
+CSSVER = '20261209-l1-wb1'
 
 with io.open(DATA, encoding='utf-8') as f:
     D = json.load(f)
@@ -23,6 +23,7 @@ TOOLS = D['tools']
 FAQ = D['faq']
 DISCLAIMER = D['disclaimer']
 SAFETY = D.get('safetyNote', '')
+QUICK = D.get('quickstart', {})
 
 
 def esc(s):
@@ -160,11 +161,72 @@ function ailPlay(btn){
 """
 
 
+def build_quickstart():
+    """WorkBuddy 三步跟练主线：每步一个动作，三步图文，可复制指令 + 核对点。"""
+    if not QUICK:
+        return ''
+    timing = QUICK.get('timing', {})
+    parts = []
+    parts.append('<section class="ail-section ail-quick" id="quickstart"><div class="ail-section-head">'
+                 '<p class="eyebrow">Follow Along · 3 Steps</p><h2>%s</h2><p>%s</p></div>'
+                 % (esc(QUICK.get('headline', '第一次用 WorkBuddy，跟着做一件小事')),
+                    esc(QUICK.get('intro', ''))))
+    # 用时分开：下载安装 vs 登录后首任务
+    parts.append('<div class="ail-time-split"><span><strong>① %s</strong></span>'
+                 '<span><strong>② %s</strong></span></div>'
+                 % (esc(timing.get('install', '')), esc(timing.get('firstTask', ''))))
+    parts.append('<ol class="ail-steps">')
+
+    for st in QUICK.get('steps', []):
+        parts.append('<li class="ail-step"><div class="ail-step-head">'
+                     '<span class="ail-step-no">%s</span>'
+                     '<div><h3>%s</h3><p class="ail-step-goal">%s</p></div>'
+                     '<span class="ail-step-time">%s</span></div>'
+                     % (esc(st['no']), esc(st['title']), esc(st['goal']), esc(st.get('time', ''))))
+
+        # 第 1 步：Windows / Mac 三步图文，官方入口唯一
+        if st['no'] == '01':
+            plats = QUICK.get('platforms', {})
+            parts.append('<div class="ail-plat-grid">')
+            for key, label in (('windows', 'Windows'), ('mac', 'Mac')):
+                items = plats.get(key, [])
+                parts.append('<div class="ail-plat"><h4>%s（三步）</h4><ol>' % label)
+                for it in items:
+                    parts.append('<li>%s</li>' % esc(it))
+                parts.append('</ol></div>')
+            parts.append('</div>')
+            parts.append('<p class="ail-step-links">唯一下载入口：<a href="%s" target="_blank" rel="noopener noreferrer">WorkBuddy 国内官网 ↗</a> ｜ '
+                         '<a href="%s" target="_blank" rel="noopener noreferrer">安装图文参考（腾讯云开发者社区） ↗</a> ｜ '
+                         '<a href="%s" target="_blank" rel="noopener noreferrer">官方「开启你的第一个任务」 ↗</a></p>'
+                         % (esc(QUICK.get('officialUrl', '')), esc(QUICK.get('referenceUrl', '')),
+                            esc(QUICK.get('docsUrl', ''))))
+
+        # 第 2 步：两条可复制指令
+        if st.get('prompts'):
+            for pr in st['prompts']:
+                parts.append('<p class="ail-copy-label">%s</p><pre class="ail-copy">%s</pre>'
+                             % (esc(pr['label']), esc(pr['text'])))
+
+        # 第 3 步：虚构材料 + 可复制指令
+        if st.get('material'):
+            parts.append('<p class="ail-copy-label">%s</p><pre class="ail-copy">%s</pre>'
+                         % (esc(st.get('materialTitle', '虚构材料（练习样本）')), esc(st['material'])))
+        if st.get('instruction'):
+            parts.append('<p class="ail-copy-label">可复制指令（整段复制发送）</p>'
+                         '<pre class="ail-copy">%s</pre>' % esc(st['instruction']))
+
+        parts.append('<p class="ail-verify"><strong>看到什么算完成：</strong>%s</p>' % esc(st.get('verify', '')))
+        parts.append('</li>')
+    parts.append('</ol>')
+    parts.append('<p class="ail-video-note">%s</p>' % esc(QUICK.get('videoNote', '')))
+    parts.append('</section>')
+    return '\n'.join(parts)
+
+
 def build_index():
-    title = '法律AI学习中心 · L1 AI零基础入门｜卫斌律师'
-    desc = ('面向零基础律师的法律AI学习中心 L1 基础扫盲专区：八课学习路线，'
-            '涵盖认识AI、主流工具、账号注册、基本操作、正确提问、首次实操、信息安全与常见问题，'
-            '全部教程为公开可核验资源索引，不构成法律意见。')
+    title = '法律AI学习中心 · 第一次用 WorkBuddy｜卫斌律师'
+    desc = ('面向零基础律师的法律AI学习中心：WorkBuddy 三步跟练——官网下载安装登录、发一句话再追问、'
+            '在空白练习文件夹做出第一份待办文件。原有八课保留为按需选学，教程为公开可核验资源索引，不构成法律意见。')
     url = '/ai-learning/'
     ld_items = []
     for c in COURSES:
@@ -177,23 +239,27 @@ def build_index():
                     len(COURSES), ','.join(ld_items), breadcrumb([('首页', ''), ('AI入门', None)])))
     parts = [head(title, desc, url, ld), header(), '<main class="ail-main">']
 
-    # Hero：首屏即见「从第一课开始」
+    # Hero：首屏即见三步跟练主线
+    qh = QUICK.get('headline', '第一次用 WorkBuddy，跟着做一件小事')
+    qtiming = QUICK.get('timing', {})
     parts.append('<section class="ail-hero"><p class="eyebrow">%s</p>'
                  '<h1>%s</h1><p class="ail-lede">%s</p>'
-                 '<div class="ail-hero-meta"><span>面向：%s</span><span>当前开放：%s</span><span>资源核验：%s</span></div>'
-                 '<a class="ail-btn" href="%s.html">从第一课开始 →</a>'
+                 '<div class="ail-hero-meta"><span>面向：%s</span><span>%s</span><span>%s</span></div>'
+                 '<a class="ail-btn" href="#quickstart">从第一步开始 →</a>'
                  '</section>' % (
-                     esc(META['level']), esc(META['zone']),
-                     '为完全没有AI使用经验的律师准备的系统化、低门槛、可自主学习的入门教程。按八课顺序学习，不必预设任何技术知识。',
-                     esc(META['audience']), esc(META['level'].split('·')[-1].strip()), LASTVER,
-                     COURSES[0]['slug']))
+                     esc(META['level']), esc(qh), esc(QUICK.get('intro', '')),
+                     esc(META['audience']),
+                     esc(qtiming.get('install', '')), esc(qtiming.get('firstTask', ''))))
     parts.append('<p class="ail-safety">%s</p>' % esc(SAFETY))
     parts.append('<p class="ail-disclaimer">%s</p>' % esc(DISCLAIMER))
 
-    # 合并后的唯一编号目录（Codex P1：路线+卡片合为一套）
+    # WorkBuddy 三步跟练主线（新口径：本节取代豆包版选材与练习）
+    parts.append(build_quickstart())
+
+    # 原有八课保留为按需选学（旧 URL 兼容）
     parts.append('<section class="ail-section" id="catalog"><div class="ail-section-head">'
-                 '<p class="eyebrow">Learning Path · 8 Steps</p><h2>零基础学习目录</h2>'
-                 '<p>按 01→08 顺序学习，每课都标明学习成果、建议时长与入口。必学内容约 4 小时，可分多次完成；选学长视频按需观看。</p></div>')
+                 '<p class="eyebrow">Optional · 8 Lessons</p><h2>完整学习目录（按需选学）</h2>'
+                 '<p>上方三步已可完成第一次上手。下面八课为原有系统目录，旧链接继续可用；按 01→08 顺序，每课标明学习成果、建议时长与入口。必学内容约 4 小时，可分多次完成，选学长视频按需观看。</p></div>')
     parts.append('<ol class="ail-catalog">')
     for c in COURSES:
         # 学习成果取第一条目标的精简表述

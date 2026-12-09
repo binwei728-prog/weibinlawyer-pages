@@ -180,9 +180,52 @@ a.ail-btn-outline:hover { background: var(--ail-gold); color: #17181c !important
 .ail-footer p { margin: 4px 0; }
 .ail-footer a { color: var(--ail-gold); text-decoration: none; }
 
+/* ---------- WorkBuddy 三步跟练主线 ---------- */
+.ail-quick .ail-time-split { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 20px; }
+.ail-quick .ail-time-split span {
+  padding: 8px 14px; border-radius: 10px; background: var(--ail-surface-2);
+  color: var(--ail-muted); font-size: .88rem;
+}
+.ail-quick .ail-time-split strong { color: var(--ail-gold-2); font-weight: 600; }
+.ail-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.ail-step {
+  padding: 22px; border: 1px solid #7a6428; border-radius: 18px;
+  background: linear-gradient(180deg, #241f14, var(--ail-surface) 34%);
+}
+.ail-step-head { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+.ail-step-no {
+  flex: 0 0 auto; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center;
+  border-radius: 12px; background: var(--ail-gold); color: #17181c; font-size: 1.35rem; font-weight: 800;
+}
+.ail-step-head > div { flex: 1; min-width: 0; }
+.ail-step-head h3 { margin: 0 0 6px; font-size: 1.22rem; color: var(--ail-gold-2); }
+.ail-step-goal { margin: 0; color: var(--ail-ink); line-height: 1.75; font-size: .95rem; }
+.ail-step-time {
+  flex: 0 0 auto; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--ail-line);
+  background: var(--ail-surface-2); color: var(--ail-muted); font-size: .8rem; white-space: nowrap;
+}
+.ail-plat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0 4px; }
+.ail-plat { padding: 16px 18px; border: 1px solid var(--ail-line); border-radius: 12px; background: var(--ail-surface); }
+.ail-plat h4 { margin: 0 0 10px; color: var(--ail-gold-2); font-size: 1rem; }
+.ail-plat ol { margin: 0; padding-left: 1.4em; color: var(--ail-muted); line-height: 1.85; font-size: .9rem; }
+.ail-plat ol li { margin: 6px 0; }
+.ail-step-links { margin: 14px 0 0; font-size: .86rem; color: var(--ail-muted); line-height: 1.8; }
+.ail-step-links a { text-decoration: none; }
+.ail-copy-label { margin: 16px 0 6px; font-size: .85rem; font-weight: 700; color: var(--ail-gold); }
+.ail-verify {
+  margin: 16px 0 0; padding: 12px 16px; border-radius: 10px; background: #2b2415;
+  color: #f0d9a3; font-size: .9rem; line-height: 1.8;
+}
+.ail-verify strong { color: #ffe4a8; }
+.ail-video-note {
+  margin: 20px 0 0; padding: 12px 16px; border-left: 3px solid var(--ail-gold);
+  background: var(--ail-surface); color: var(--ail-muted); font-size: .84rem; line-height: 1.8;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .ail-tool-list { grid-template-columns: 1fr; }
+  .ail-plat-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 680px) {
   .ail-header { padding: 12px 16px; }
@@ -201,6 +244,9 @@ a.ail-btn-outline:hover { background: var(--ail-gold); color: #17181c !important
   .ail-video-hint { display: block; margin: 8px 0 0; }
   .ail-res-top { gap: 6px; }
   .ail-copy { padding: 12px; font-size: .82rem; }
+  .ail-step { padding: 16px; }
+  .ail-step-no { width: 42px; height: 42px; font-size: 1.1rem; }
+  .ail-step-time { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ail-catalog-item > a { transition: none; }
