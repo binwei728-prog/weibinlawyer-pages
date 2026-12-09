@@ -1,0 +1,835 @@
+{
+  "meta": {
+    "zone": "法律AI学习中心",
+    "level": "L1 · AI零基础入门",
+    "version": "1.0",
+    "lastVerified": "2026-12-09",
+    "audience": "没有AI使用经验的律师",
+    "scope": "仅L1基础扫盲，不含法律AI实战、法律工程、Skill开发与智能体等进阶课程"
+  },
+  "disclaimer": "本专区为公益性质的公开学习资源索引，仅汇集第三方公开教程与官方资料，不替代任何法律意见。教程版权归原作者所有，本站仅作链接指引，未复制、下载或再发布他人视频。使用者应自行核验第三方内容的最新性与准确性。",
+  "tools": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "vendor": "OpenAI",
+      "position": "综合能力强，中文对话流畅，适合作为第一个上手工具",
+      "entry": "https://chatgpt.com/",
+      "help": "https://help.openai.com/",
+      "region": "部分国家和地区不可用，以OpenAI官方公布的支持地区为准",
+      "entryVerified": "2026-12-09 官网入口请求超时（本机网络），帮助中心HTTP 200"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "vendor": "Anthropic",
+      "position": "长文本理解与写作细致，适合阅读合同、梳理长材料",
+      "entry": "https://claude.ai/",
+      "help": "https://support.anthropic.com/",
+      "region": "基于Anthropic官方公布的支持地区，服务可能不可用",
+      "entryVerified": "2026-12-09 官网返回“App unavailable in region”，帮助中心HTTP 200"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "vendor": "Google",
+      "position": "与Google生态整合，支持多模态输入",
+      "entry": "https://gemini.google.com/",
+      "help": "https://support.google.com/gemini/",
+      "region": "以Google官方公布的服务地区为准",
+      "entryVerified": "2026-12-09 本机网络无法连通，链接未核验"
+    },
+    {
+      "id": "deepseek",
+      "name": "DeepSeek",
+      "vendor": "深度求索",
+      "position": "国内可直接访问，中文理解好，适合零基础入门",
+      "entry": "https://chat.deepseek.com/",
+      "help": "https://api-docs.deepseek.com/zh-cn/",
+      "region": "以产品官方说明为准",
+      "entryVerified": "2026-12-09 对话入口HTTP 429（限流），中文文档HTTP 200"
+    },
+    {
+      "id": "doubao",
+      "name": "豆包",
+      "vendor": "字节跳动",
+      "position": "国内可直接访问，功能齐全，入门门槛低",
+      "entry": "https://www.doubao.com/",
+      "help": "",
+      "region": "以产品官方说明为准",
+      "entryVerified": "2026-12-09 HTTP 200"
+    },
+    {
+      "id": "kimi",
+      "name": "Kimi",
+      "vendor": "月之暗面",
+      "position": "国内可直接访问，擅长长文本阅读与资料整理",
+      "entry": "https://www.kimi.com/",
+      "help": "",
+      "region": "以产品官方说明为准",
+      "entryVerified": "2026-12-09 HTTP 200"
+    },
+    {
+      "id": "yuanbao",
+      "name": "腾讯元宝",
+      "vendor": "腾讯",
+      "position": "国内可直接访问，与腾讯生态整合",
+      "entry": "https://yuanbao.tencent.com/",
+      "help": "",
+      "region": "以产品官方说明为准",
+      "entryVerified": "2026-12-09 HTTP 200"
+    }
+  ],
+  "toolsNote": "本专区建议：入门阶段先任选一个国内可直接访问的工具（如豆包、Kimi、DeepSeek、腾讯元宝）完成基础操作，再根据需要了解境外工具。无需安装或购买全部工具。免费版与付费版的功能差异、价格与地区可用性变化较快，请以各产品官网的最新说明为准。",
+  "courses": [
+    {
+      "id": "01",
+      "slug": "know-ai",
+      "title": "认识AI",
+      "subtitle": "先弄清楚AI是什么、能做什么、不能做什么",
+      "duration": "约40分钟",
+      "intro": "从零开始理解生成式AI与大语言模型。本课不要求任何技术背景，目标是建立正确预期：AI能显著提高重复性文字工作的效率，但它会出错，也不能替你做专业判断。",
+      "goals": [
+        "能用自己的话说明什么是生成式AI",
+        "知道大语言模型的典型能力与明显局限",
+        "理解AI与搜索引擎的根本区别",
+        "知道什么是“幻觉”以及为什么必须复核"
+      ],
+      "keyPoints": [
+        {
+          "h": "什么是生成式AI",
+          "p": "生成式AI是一类能够生成文字、图片、音频等新内容的AI技术。本专区聚焦以文字对话为主的大语言模型，也就是你输入问题、它生成回答的那类工具。"
+        },
+        {
+          "h": "大语言模型能做什么",
+          "p": "起草与润色文字、总结长材料、翻译、整理表格与时间线、解释概念、头脑风暴。它擅长的是“基于已有信息的重组与表达”，不保证信息本身真实。"
+        },
+        {
+          "h": "与搜索引擎的区别",
+          "p": "搜索引擎主要返回他人发布的网页链接，由你判断取舍；大语言模型是根据语言规律直接生成一段新文字。生成内容读起来连贯，却不等于事实正确。"
+        },
+        {
+          "h": "局限性与幻觉",
+          "p": "AI可能编造法条、判例、数字与来源，这被称为“幻觉”。可靠的做法是：把AI输出当作初稿或线索，关键信息一律回原始材料、官方渠道核对。"
+        }
+      ],
+      "resources": [
+        {
+          "type": "video",
+          "title": "【李宏毅-生成式AI导论 2024】第1讲【补充内容】：80分钟快速了解大语言模型",
+          "source": "哔哩哔哩",
+          "author": "UP主 guocaigao",
+          "url": "https://www.bilibili.com/video/BV1xx421f7BW/",
+          "bvid": "BV1xx421f7BW",
+          "duration": "92分钟（接口实测5530秒）",
+          "published": "2024-02-29",
+          "why": "华人学者李宏毅教授的公开课，概念准确、讲解通俗，适合零基础建立整体认知；B站有中文字幕与板书。（本片 92 分钟，为选学；本课必学为 40 分钟的 Microsoft Learn 模块，两者时长由此对齐。）",
+          "goal": "理解大语言模型的基本思路与能力边界",
+          "verified": "2026-12-09 经B站公开接口核验标题、UP主、时长、发布日期",
+          "id": "BV1xx421f7BW",
+          "tier": "选学",
+          "timecode": "选学：全片 92 分钟；时间充裕可看 00:00–20:00 建立直觉"
+        },
+        {
+          "type": "official",
+          "title": "AI 概念简介（AI fundamentals）",
+          "source": "Microsoft Learn",
+          "author": "Microsoft",
+          "url": "https://learn.microsoft.com/zh-cn/training/modules/get-started-ai-fundamentals/",
+          "duration": "约40分钟",
+          "why": "官方免费学习模块，中文界面，按模块拆解AI概念，无需技术背景，可自学。",
+          "goal": "用结构化方式补齐AI基础概念",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "microsoft-ai-fundamentals",
+          "tier": "必学",
+          "timecode": "必学：按课时完整学习，约 40 分钟"
+        },
+        {
+          "type": "article",
+          "title": "通往AGI之路（开源AI知识库入口）",
+          "source": "WaytoAGI",
+          "author": "WaytoAGI 社区",
+          "url": "https://www.waytoagi.com/",
+          "duration": "按需查阅",
+          "why": "持续更新的中文AI知识库，涵盖AI入门、Prompt、工具导航等主题，可作为后续自主扩展的索引。",
+          "goal": "知道遇到新概念时到哪里查中文资料",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "https://www.waytoagi.com/",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        }
+      ],
+      "requiredId": "microsoft-ai-fundamentals",
+      "mustMin": 40,
+      "practice": "用自己的话写出\"AI与搜索引擎的三点区别\"，再对照本课要点检查。",
+      "safetyNote": "本课只建立概念，无需上传任何材料。"
+    },
+    {
+      "id": "02",
+      "slug": "ai-tools",
+      "title": "认识主流AI工具",
+      "subtitle": "了解常见工具的定位，不急着全部安装",
+      "duration": "约30分钟",
+      "intro": "介绍ChatGPT、Claude、Gemini、DeepSeek、豆包、Kimi、腾讯元宝的基本定位与适用场景。本课重点是建立“先看任务、再选工具”的思路，而不是比较参数或排名。",
+      "goals": [
+        "区分国内可直接访问与可能需要额外条件的工具",
+        "知道不同工具的典型适用场景",
+        "理解免费版与付费版的主要差别",
+        "能判断入门阶段该先试哪一个"
+      ],
+      "keyPoints": [
+        {
+          "h": "先用一个，不要全装",
+          "p": "入门阶段只需要选一个国内可直接访问、界面友好的工具，把基本操作练熟。工具能力差异对零基础用户远不如“会不会提问”重要。"
+        },
+        {
+          "h": "通用工具与法律检索工具",
+          "p": "ChatGPT、Claude、豆包等属于通用对话工具，适合起草、总结、润色；法规与裁判文书的检索仍需依赖权威法律数据库和官方来源，不能用通用工具替代。"
+        },
+        {
+          "h": "免费版与付费版",
+          "p": "免费版通常能满足日常文字任务；付费版主要提升使用额度、模型能力与文件上传等限制。是否升级取决于真实使用频率，不属于入门必选项。"
+        },
+        {
+          "h": "地区与合规",
+          "p": "各平台的服务地区、隐私条款与数据处理方式不同且会变化。涉及客户信息的处理，必须先了解工具的条款与所在机构的合规要求。"
+        }
+      ],
+      "resources": [
+        {
+          "type": "video",
+          "title": "一口气通俗看懂主流AI模型：ChatGPT/Claude/DeepSeek核心差异全解析",
+          "source": "哔哩哔哩",
+          "author": "UP主 小杰同学0O",
+          "url": "https://www.bilibili.com/video/BV1fsKn6METf",
+          "bvid": "BV1fsKn6METf",
+          "duration": "13分钟（接口实测780秒）",
+          "published": "2026-07-11",
+          "why": "时长适中、覆盖主流模型定位差异，帮助零基础用户在短时间内建立工具地图；视频页面附有原视频出处说明。",
+          "goal": "快速了解各主流工具的大致定位",
+          "verified": "2026-12-09 经B站公开接口核验标题、UP主、时长、发布日期",
+          "id": "BV1fsKn6METf",
+          "tier": "选学",
+          "timecode": "选学：全片 13 分钟，全片可看"
+        },
+        {
+          "type": "article",
+          "title": "AI 工具分类导航（文本 / 图像 / 视频等）",
+          "source": "WaytoAGI",
+          "author": "WaytoAGI 社区",
+          "url": "https://www.waytoagi.com/tools",
+          "duration": "按需查阅",
+          "why": "按用途分类收录大量中文可用工具，适合按任务查找，不必记住具体品牌。",
+          "goal": "学会按任务类型而非品牌选择工具",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "waytoagi-tools",
+          "tier": "必学",
+          "timecode": "必学：按课时完整学习，约 30 分钟"
+        },
+        {
+          "type": "official",
+          "title": "OpenAI Help Center",
+          "source": "OpenAI",
+          "author": "OpenAI",
+          "url": "https://help.openai.com/",
+          "duration": "按需查阅",
+          "why": "了解ChatGPT功能、账号与订阅信息的第一手官方渠道，避免依赖二手转述。",
+          "goal": "知道如何查官方说明",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "https://help.openai.com/",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        }
+      ],
+      "requiredId": "waytoagi-tools",
+      "mustMin": 30,
+      "practice": "从工具导航中挑 1 个境内可用工具，记录其官方入口与适用场景。",
+      "safetyNote": "本课只做工具认知，不上传任何材料；境外工具的可用性以官方支持地区说明为准。"
+    },
+    {
+      "id": "03",
+      "slug": "account-setup",
+      "title": "账号注册与基础配置",
+      "subtitle": "从官网入口到第一次安全登录",
+      "duration": "约20分钟",
+      "intro": "讲清网页端与客户端的区别、官方入口的识别、注册登录与基本设置、免费版与付费版的选择，以及中国大陆用户需要注意的服务地区与合规问题。相关信息以各平台官方最新说明为准。",
+      "goals": [
+        "能识别官方网站与客户端，避开镜像站和代充值",
+        "完成一次注册登录与基本设置",
+        "知道免费版通常已足够入门",
+        "了解服务地区限制与个人信息保护的基本注意事项"
+      ],
+      "keyPoints": [
+        {
+          "h": "网页端与客户端",
+          "p": "网页端打开浏览器即可使用，适合初次尝试；客户端需要下载安装，通常在文件上传、语音和本地文件处理上更方便。零基础建议从网页端开始。"
+        },
+        {
+          "h": "认准官方渠道",
+          "p": "只从产品官网或正规应用商店下载。警惕“代充值”“共享账号”“镜像网站”，这些可能导致账号、财产与信息风险。"
+        },
+        {
+          "h": "注册与设置",
+          "p": "一般用邮箱或常用账号即可注册。建议使用专用邮箱、设置强密码，不在公共设备保持登录。语言可设为简体中文。"
+        },
+        {
+          "h": "地区与合规",
+          "p": "部分境外平台在中国大陆可能无法直接访问或不被官方支持。使用者应遵守所在地法律法规与所在机构的信息处理规则；不确定时以官方说明为准。"
+        }
+      ],
+      "resources": [
+        {
+          "type": "official",
+          "title": "OpenAI Help Center（账号、入门与订阅说明）",
+          "source": "OpenAI",
+          "author": "OpenAI",
+          "url": "https://help.openai.com/",
+          "duration": "按需查阅",
+          "why": "注册、登录、账号与订阅问题以官方帮助中心为准，可避免二手教程过时造成的误操作。",
+          "goal": "学会从官方渠道解决账号问题",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "openai-help-center",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        },
+        {
+          "type": "article",
+          "title": "手把手带你上手ChatGPT：从注册、提问到5个实用场景",
+          "source": "微信公众号 XIAOLONGAI",
+          "author": "XIAOLONGAI",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzY5MzUyOTkyNw==&mid=2247483662&idx=1&sn=5a954321bfc95e6c97773088aad1d7eb",
+          "duration": "约8分钟阅读",
+          "why": "中文图文步骤清晰，覆盖注册登录、界面认识、提问公式与安全提醒；页面明确提示以OpenAI官方公布的支持地区为准。",
+          "goal": "按图文步骤完成首次注册与对话",
+          "verified": "2026-12-09 HTTP 200，内容与标题相符",
+          "id": "https://mp.weixin.qq.com/s?__biz=MzY5MzUyOTkyNw==&mid=2247483662&idx=1&sn=5a954321bfc95e6c97773088aad1d7eb",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        },
+        {
+          "type": "official",
+          "title": "使用 AI 更智能地工作（Microsoft Learn 学习路径）",
+          "source": "Microsoft Learn",
+          "author": "Microsoft",
+          "url": "https://learn.microsoft.com/zh-cn/training/paths/work-smarter-with-ai/",
+          "duration": "约42分钟",
+          "why": "官方中文学习路径，面向业务用户与初级学习者，覆盖AI协作的基本方法。",
+          "goal": "体系化了解AI辅助工作的正确方式",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "https://learn.microsoft.com/zh-cn/training/paths/work-smarter-with-ai/",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        },
+        {
+          "type": "article",
+          "title": "DeepSeek 普通人使用指南（境内可跟做：注册、界面、深度思考、文档上下文）",
+          "source": "济宁医学院信息技术中心",
+          "author": "济宁医学院信息技术中心",
+          "url": "https://itc.jnmc.edu.cn/2025/0226/c1949a166023/page.htm",
+          "duration": "约15分钟阅读",
+          "published": "2025-02-26",
+          "why": "高校官方站发布的境内可跟做图文教程，含手机号/微信注册、网页版登录、深度思考与文档上下文，步骤与当前官网一致。",
+          "goal": "完成第3课注册登录，并在第4课用同一工具做上传与总结",
+          "verified": "2026-12-09 HTTP 200（高校官网），内容与标题相符",
+          "id": "deepseek-guide-jnmc",
+          "tier": "必学",
+          "timecode": "必学：按课时完整学习，约 20 分钟"
+        }
+      ],
+      "requiredId": "deepseek-guide-jnmc",
+      "mustMin": 20,
+      "practice": "用 DeepSeek 完成注册并发出第一个问题：\"用通俗语言解释什么是生成式AI\"。",
+      "safetyNote": "注册只用你本人的常用手机号/微信；本课不上传任何客户或案件材料。"
+    },
+    {
+      "id": "04",
+      "slug": "basic-operations",
+      "title": "AI基本操作",
+      "subtitle": "对话、追问、上传文件、语音与导出",
+      "duration": "约35分钟",
+      "intro": "通过短教程掌握最常用的几个动作：开启一次对话、连续追问、上传Word/PDF与图片、让AI总结文档、使用语音，以及保存和导出工作成果。所有练习材料请自行脱敏。",
+      "goals": [
+        "能独立完成一次有目的的对话",
+        "会用追问改善回答",
+        "会上传文档并要求AI总结",
+        "知道语音与导出功能的用途及限制"
+      ],
+      "keyPoints": [
+        {
+          "h": "开启对话与连续追问",
+          "p": "第一句就说清任务。回答不理想时，不要重开，直接在同一对话中提出具体修改要求，例如“再简短一点”“用表格列出”。"
+        },
+        {
+          "h": "上传文件",
+          "p": "通过输入框旁的“+”或附件按钮上传PDF、Word、图片等。上传前必须脱敏；文件格式与大小限制以各产品说明为准。"
+        },
+        {
+          "h": "语音功能",
+          "p": "移动端语音输入适合快速记录想法；语音回答适合在不便看屏幕时收听。涉及敏感内容时注意周围环境。"
+        },
+        {
+          "h": "保存与导出",
+          "p": "把有价值的回答复制到自己的文档系统保存，并按需要复核后使用。不要把AI对话记录当作正式工作底稿。"
+        }
+      ],
+      "resources": [
+        {
+          "type": "video",
+          "title": "12分钟学会 Google AI Studio：六大核心功能（全免费）",
+          "source": "哔哩哔哩",
+          "author": "UP主 李厂长来了",
+          "url": "https://www.bilibili.com/video/BV1YP2EBxEo3/",
+          "bvid": "BV1YP2EBxEo3",
+          "duration": "12分钟（接口实测734秒）",
+          "published": "2025-12-06",
+          "why": "短时演示聊天、上传文件、总结文档、生成图片等功能，操作画面清晰。相关境外服务的可用性以官方说明为准。",
+          "goal": "直观看到文件上传与文档总结的操作过程",
+          "verified": "2026-12-09 经B站公开接口核验标题、UP主、时长、发布日期",
+          "id": "BV1YP2EBxEo3",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        },
+        {
+          "type": "video",
+          "title": "手把手教你玩转豆包AI，豆包AI全功能实测",
+          "source": "哔哩哔哩",
+          "author": "UP主 IOI科技",
+          "url": "https://www.bilibili.com/video/BV17YQqYqEGh/",
+          "bvid": "BV17YQqYqEGh",
+          "duration": "15分钟（接口实测924秒）",
+          "published": "2025-03-17",
+          "why": "以国内可直接访问的工具演示写作、总结、绘图、语音等功能，适合零基础跟做。",
+          "goal": "用一个国内工具完成基本操作练习",
+          "verified": "2026-12-09 经B站公开接口核验标题、UP主、时长、发布日期",
+          "id": "BV17YQqYqEGh",
+          "tier": "选学",
+          "timecode": "选学：全片 15 分钟；只看 00:00–05:00 了解上传与总结入口"
+        },
+        {
+          "type": "video",
+          "title": "AI赋能高效办公（写作、Word、PPT）",
+          "source": "哔哩哔哩",
+          "author": "UP主 含章Edmund",
+          "url": "https://www.bilibili.com/video/BV1jnddYAEGD/",
+          "bvid": "BV1jnddYAEGD",
+          "duration": "133分钟（接口实测8000秒，可分段观看）",
+          "published": "2025-04-12",
+          "why": "内部培训录屏，围绕如何正确与AI沟通及Word/PPT场景，节奏平实、无明显营销引流。",
+          "goal": "了解AI在常见办公文档中的实际用法",
+          "verified": "2026-12-09 经B站公开接口核验标题、UP主、时长、发布日期",
+          "id": "BV1jnddYAEGD",
+          "tier": "选学",
+          "timecode": "选学：133 分钟长课，按需看 00:00–15:00 的沟通方法"
+        },
+        {
+          "type": "official",
+          "title": "DeepSeek 官方文档（中文）",
+          "source": "DeepSeek",
+          "author": "深度求索",
+          "url": "https://api-docs.deepseek.com/zh-cn/",
+          "duration": "按需查阅",
+          "why": "需要核对产品能力说明时以官方文档为准；入门阶段只需了解其存在，不必阅读开发内容。",
+          "goal": "知道从哪里核对产品官方说明",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "https://api-docs.deepseek.com/zh-cn/",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        },
+        {
+          "type": "article",
+          "title": "DeepSeek 普通人使用指南（境内可跟做：注册、界面、深度思考、文档上下文）",
+          "source": "济宁医学院信息技术中心",
+          "author": "济宁医学院信息技术中心",
+          "url": "https://itc.jnmc.edu.cn/2025/0226/c1949a166023/page.htm",
+          "duration": "约15分钟阅读",
+          "published": "2025-02-26",
+          "why": "高校官方站发布的境内可跟做图文教程，含手机号/微信注册、网页版登录、深度思考与文档上下文，步骤与当前官网一致。",
+          "goal": "完成第3课注册登录，并在第4课用同一工具做上传与总结",
+          "verified": "2026-12-09 HTTP 200（高校官网），内容与标题相符",
+          "id": "deepseek-guide-jnmc",
+          "tier": "必学",
+          "timecode": "必学：按课时完整学习，约 35 分钟"
+        }
+      ],
+      "requiredId": "deepseek-guide-jnmc",
+      "mustMin": 35,
+      "practice": "用 DeepSeek 上传一份虚构的小文档，要求\"用3个要点总结\"，再逐条回原文核对。",
+      "safetyNote": "首次练习仅用可公开使用的资料或虚构样本；上传前见第 07 课《信息安全与使用边界》。实际办案材料按适用规则及律所要求另行评估。"
+    },
+    {
+      "id": "05",
+      "slug": "asking-well",
+      "title": "如何正确向AI提问",
+      "subtitle": "一个简单公式，胜过复杂术语",
+      "duration": "约30分钟",
+      "intro": "学会描述任务、提供背景、明确输出要求，并通过多轮对话改善结果。本课只讲简单实用的提问方法，不引入复杂的提示词工程理论。",
+      "goals": [
+        "能用四要素写一个清楚的提问",
+        "会给出必要背景而不泄露敏感信息",
+        "会通过追问修正回答",
+        "能识别常见的错误提问方式"
+      ],
+      "keyPoints": [
+        {
+          "h": "一个简单公式",
+          "p": "身份 + 任务 + 背景 + 要求。例如：“请把下面这段邮件改得更简洁专业，收件人是客户，控制在150字以内，保留原意。”"
+        },
+        {
+          "h": "给足背景，不给多余信息",
+          "p": "说明面向谁、用于什么场景、希望达到什么效果；同时删掉与任务无关的敏感内容。"
+        },
+        {
+          "h": "多轮修正",
+          "p": "第一次回答通常只是初稿。用“再简短一些”“改成表格”“第三点展开举例”等具体指令逐步调整。"
+        },
+        {
+          "h": "错误提问方式",
+          "p": "过于笼统（“帮我看看这个合同”）、缺少背景、要求AI直接下结论（“能不能胜诉”）、诱导AI编造依据（“找几个支持我方的案例”）都应避免。"
+        }
+      ],
+      "resources": [
+        {
+          "type": "video",
+          "title": "【吴恩达】提示词工程教程（Prompt Engineering，附课件）",
+          "source": "哔哩哔哩",
+          "author": "UP主 吴恩达深度学习",
+          "url": "https://bilibili.com/video/BV1173jzNELG/",
+          "bvid": "BV1173jzNELG",
+          "duration": "94分钟（接口实测5635秒，可分段观看）",
+          "published": "2025-07-04",
+          "why": "系统讲解提示词基本原则，视频来源为DeepLearning.AI。零基础可只看前几节的清晰指令与迭代方法。",
+          "goal": "理解好提问背后的基本原则",
+          "verified": "2026-12-09 经B站公开接口核验标题、UP主、时长、发布日期",
+          "id": "BV1173jzNELG",
+          "tier": "选学",
+          "timecode": "选学：必学只需 P2《指南》1056 秒（约 17.6 分钟）；其余 P1/P3–P10 按需选看"
+        },
+        {
+          "type": "article",
+          "title": "律师企业法律顾问服务AI应用操作指引（2026）（试行）· 第二章：提示词构建",
+          "source": "东方律师网（上海市律师协会）",
+          "author": "上海市律师协会",
+          "url": "https://www.lawyers.org.cn/info/10aadc765e124cb4ac999d47cda0b0a8",
+          "duration": "约10分钟（阅读第二章）",
+          "why": "由律师协会发布的行业指引，给出身份设定、任务说明、背景、材料、维度、格式与限制条件的提示词结构，并列出反面示例，贴合律师工作。",
+          "goal": "用律师行业认可的结构写提示词",
+          "verified": "2026-12-09 HTTP 200，逐段核对原文内容",
+          "id": "lawyers-association-guide",
+          "tier": "必学",
+          "timecode": "必学：按课时完整学习，约 30 分钟"
+        },
+        {
+          "type": "article",
+          "title": "通往AGI之路（开源AI知识库入口）",
+          "source": "WaytoAGI",
+          "author": "WaytoAGI 社区",
+          "url": "https://www.waytoagi.com/",
+          "duration": "按需查阅",
+          "why": "需要扩展Prompt学习时，可从其知识库中按主题检索中文资料。",
+          "goal": "找到继续自学Prompt的中文入口",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "https://www.waytoagi.com/",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        }
+      ],
+      "requiredId": "lawyers-association-guide",
+      "mustMin": 30,
+      "practice": "用\"身份+任务+背景+要求\"改写一句你常问 AI 的问题，并做一次追问。",
+      "safetyNote": "练习材料用虚构场景，不粘贴真实客户信息。"
+    },
+    {
+      "id": "06",
+      "slug": "first-practice",
+      "title": "律师的第一次AI实操",
+      "subtitle": "五个立即可以上手的小任务",
+      "duration": "约45分钟",
+      "intro": "用公开、虚构或充分脱敏的材料完成五个简单任务：润色邮件、总结公开文件、整理会议纪要、提取合同条款、把杂乱材料整理成时间线。目标是让你亲身体验AI的价值与边界。",
+      "goals": [
+        "能独立设计一个简单的AI辅助任务",
+        "会准备脱敏后的练习材料",
+        "能判断哪些任务适合交给AI起草",
+        "养成人工复核的习惯"
+      ],
+      "keyPoints": [
+        {
+          "h": "任务一：润色一封工作邮件",
+          "p": "用虚构的收件人和事项，要求语气正式、简洁、保留原意。比较修改前后差别。"
+        },
+        {
+          "h": "任务二：总结一份公开文件",
+          "p": "选用公开的监管文件或机构报告，要求“用5个要点总结，每点不超过30字”，再逐条回原文核对。"
+        },
+        {
+          "h": "任务三：整理会议纪要",
+          "p": "粘贴虚构的零散讨论记录，要求按“议题—结论—待办—责任人”整理。注意不要输入真实客户会议内容。"
+        },
+        {
+          "h": "任务四：提取合同主要条款",
+          "p": "用虚构或脱敏合同，要求列出主体、标的、付款、违约与争议解决条款，并注明“初稿，需律师复核”。"
+        },
+        {
+          "h": "任务五：整理成时间线",
+          "p": "用虚构事件材料，要求按时间顺序输出表格，标注材料出处，方便回到原卷核对。"
+        }
+      ],
+      "resources": [
+        {
+          "type": "article",
+          "title": "律师企业法律顾问服务AI应用操作指引（2026）（试行）· 第三章：高频工作场景提示词示例",
+          "source": "东方律师网（上海市律师协会）",
+          "author": "上海市律师协会",
+          "url": "https://www.lawyers.org.cn/info/10aadc765e124cb4ac999d47cda0b0a8",
+          "duration": "约15分钟（阅读第三章）",
+          "why": "提供合同审查、日常咨询、案件事实梳理、文书起草、知识库问答等可直接套用的提示词示例，均要求脱敏与律师复核。",
+          "goal": "拿到五个可改写使用的律师场景模板",
+          "verified": "2026-12-09 HTTP 200，逐段核对原文内容",
+          "id": "https://www.lawyers.org.cn/info/10aadc765e124cb4ac999d47cda0b0a8",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        },
+        {
+          "type": "article",
+          "title": "【厚启课堂第204期】刑辩律师AI工具入门实操课",
+          "source": "浙江厚启律师事务所",
+          "author": "马宇新律师（实习）",
+          "url": "https://www.houqilawyer.com/ThickKaiInternalTraining/info_itemid_2829.html",
+          "duration": "约15分钟阅读",
+          "published": "2026-10-30",
+          "why": "以虚构笔录演示“材料准备—结构化整理—比对提示—回到原卷—专业判断”五步工作流，并明确不得补充事实、不得主观定性、不得修改原文件三条约束。",
+          "goal": "看到一个真实律师团队的实操边界做法",
+          "verified": "2026-12-09 HTTP 200，内容与标题相符",
+          "id": "https://www.houqilawyer.com/ThickKaiInternalTraining/info_itemid_2829.html",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        },
+        {
+          "type": "video",
+          "title": "AI赋能高效办公（写作、Word、PPT）",
+          "source": "哔哩哔哩",
+          "author": "UP主 含章Edmund",
+          "url": "https://www.bilibili.com/video/BV1jnddYAEGD/",
+          "bvid": "BV1jnddYAEGD",
+          "duration": "133分钟（接口实测8000秒，可分段观看）",
+          "published": "2025-04-12",
+          "why": "跟做写作与文档处理任务时的操作参考，注意其中案例不含律师保密要求，需自行套用本课边界。",
+          "goal": "对照演示完成一次文档处理练习",
+          "verified": "2026-12-09 经B站公开接口核验标题、UP主、时长、发布日期",
+          "id": "BV1jnddYAEGD",
+          "tier": "选学",
+          "timecode": "选学：133 分钟长课，按需看 00:00–15:00"
+        }
+      ],
+      "requiredId": "lawyers-association-guide",
+      "mustMin": 45,
+      "practice": "用本课虚构合同片段+可复制指令做一次条款提取，并按\"核验示例\"核对主体、付款期限与原文出处。",
+      "safetyNote": "本课全部练习使用虚构合同片段。请勿用真实案件材料替代；上传边界见第 07 课。实际办案材料按适用规则及律所要求另行评估。",
+      "material": {
+        "title": "虚构合同片段（供练习，非真实交易）",
+        "text": "合同编号：DEMO-2026-001（虚构）。甲方：甲有限公司（虚构）；乙方：乙有限公司（虚构）。第3条 标的：乙方向甲方提供办公设备年度维护服务。第5条 付款：甲方应于服务验收合格后 30 日内支付服务费人民币【金额已脱敏】元。第9条 争议解决：因本合同产生的争议，提交【地点已脱敏】仲裁委员会仲裁。签署日期：2026年【月份已脱敏】日。",
+        "prompt": "你是一名协助律师进行合同初筛的 AI 助手。下面是一份虚构合同片段，请仅依据原文完成：1) 列出合同主体；2) 提取付款期限；3) 指出争议解决方式；4) 逐项标注你所依据的原文句子。不得补充原文不存在的信息；信息不足处写\"原文未载明\"。以下是合同片段：【粘贴上方虚构片段】",
+        "verification": "核验示例：①主体——原文写\"甲方：甲有限公司（虚构）；乙方：乙有限公司（虚构）\"，应提取甲乙双方全称，且都是虚构主体；②付款期限——原文\"验收合格后 30 日内支付\"，应提取\"验收合格后30日内\"，不得写成\"签约后30日\"；③原文出处——每一条结论后应能指回上述原文句子，如\"第5条 付款\"；若 AI 给出\"仲裁机构为深圳仲裁委员会\"而原文只写【地点已脱敏】，即为编造，必须删除。"
+      }
+    },
+    {
+      "id": "07",
+      "slug": "safety-boundaries",
+      "title": "信息安全与使用边界",
+      "subtitle": "律师用AI，这条线不能越",
+      "duration": "约30分钟",
+      "intro": "这是全专区最重要的一课。讲清律师的保密义务、客户资料如何脱敏、哪些案件信息不宜上传、如何核对法律依据、如何避免虚假案例与引文，以及为什么必须由律师作最终审核。",
+      "goals": [
+        "能列出至少五类不宜上传AI的信息",
+        "掌握基本的脱敏方法",
+        "知道核对法条与判例的基本步骤",
+        "理解AI输出不能替代律师专业判断"
+      ],
+      "keyPoints": [
+        {
+          "h": "保密义务优先",
+          "p": "律师对客户信息负有保密义务。未经依法授权或安全评估，不应向公共AI平台上传涉及国家秘密、商业秘密、个人隐私或其他敏感信息的文件。"
+        },
+        {
+          "h": "如何脱敏",
+          "p": "常用方法包括替换法（改为A公司/员工甲）、模糊法（具体金额改为区间）、概括法、删除法、结构保留法。脱敏后要检查是否仍可反推。"
+        },
+        {
+          "h": "不宜直接上传的信息",
+          "p": "客户真实名称、自然人身份与联系方式、合同金额与报价、未公开交易安排、核心技术、证据原件与证人信息、谈判底线与诉讼策略等。"
+        },
+        {
+          "h": "核对法律依据",
+          "p": "AI给出的法条、判例与数字一律回官方或权威数据库核对：确认条文是否存在、条号是否准确、是否现行有效、引文是否与原文一致。"
+        },
+        {
+          "h": "律师最终审核",
+          "p": "AI仅作为辅助工具，不替代律师独立专业判断。对外的法律意见、文书与结论必须由律师复核并承担责任。"
+        }
+      ],
+      "resources": [
+        {
+          "type": "article",
+          "title": "律师企业法律顾问服务AI应用操作指引（2026）（试行）· 第一章1.3与第二章2.3",
+          "source": "东方律师网（上海市律师协会）",
+          "author": "上海市律师协会",
+          "url": "https://www.lawyers.org.cn/info/10aadc765e124cb4ac999d47cda0b0a8",
+          "duration": "约12分钟",
+          "why": "原文明确辅助原则、保密原则、审慎原则，并列出敏感信息识别清单、六种脱敏方法与脱敏效果检查，是本项目最重要的一手行业参考。该指引于2026年7月7日通过，试行一年，仅供执业参考，非强制性规定。",
+          "goal": "按行业指引建立自己的脱敏与复核清单",
+          "verified": "2026-12-09 HTTP 200，逐段核对原文内容",
+          "id": "https://www.lawyers.org.cn/info/10aadc765e124cb4ac999d47cda0b0a8",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        },
+        {
+          "type": "article",
+          "title": "【厚启课堂第204期】刑辩律师AI工具入门实操课（四道安全关）",
+          "source": "浙江厚启律师事务所",
+          "author": "马宇新律师（实习）",
+          "url": "https://www.houqilawyer.com/ThickKaiInternalTraining/info_itemid_2829.html",
+          "duration": "约10分钟（阅读安全边界部分）",
+          "published": "2026-10-30",
+          "why": "提出数据安全、事实核验、法律核验、律师负责四道安全关，并强调“AI输出是核查线索，不是新的证据来源”“脱敏也不自动等于无风险”。",
+          "goal": "记住并落地四道安全关",
+          "verified": "2026-12-09 HTTP 200，内容与标题相符",
+          "id": "https://www.houqilawyer.com/ThickKaiInternalTraining/info_itemid_2829.html",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        },
+        {
+          "type": "official",
+          "title": "Anthropic Support（Claude 隐私与数据说明入口）",
+          "source": "Anthropic",
+          "author": "Anthropic",
+          "url": "https://support.anthropic.com/",
+          "duration": "按需查阅",
+          "why": "涉及具体平台如何处理对话与文件数据时，以官方帮助中心与条款为准，而不是依赖转述。",
+          "goal": "养成查官方条款而非听说就用的习惯",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "https://support.anthropic.com/",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        }
+      ],
+      "requiredId": "lawyers-association-guide",
+      "mustMin": 30,
+      "practice": "把一段虚构材料做脱敏练习（替换主体、模糊金额），并列出 3 类不得上传的信息。",
+      "safetyNote": "本课即安全边界本身；所有示例均为虚构。上海律协指引作为企业法律顾问服务场景的试行行业参考，非强制规范。"
+    },
+    {
+      "id": "08",
+      "slug": "faq-troubleshooting",
+      "title": "常见问题与故障排查",
+      "subtitle": "遇到问题，先按这几步自查",
+      "duration": "约15分钟",
+      "intro": "汇总零基础阶段最常遇到的问题：回答质量不高、文件上传失败、对话过长、如何选择模型、是否需要买会员、为什么同一问题回答不同。给出不依赖技术的排查顺序。",
+      "goals": [
+        "能按步骤自查常见问题",
+        "知道何时该换工具或换问法",
+        "理性判断是否值得付费",
+        "理解回答差异的原因"
+      ],
+      "keyPoints": [
+        {
+          "h": "回答质量不高",
+          "p": "先检查提问是否具体、背景是否充分、输出要求是否明确；再尝试分步提问、给出示例、要求列出不确定处。仍不理想再换工具。"
+        },
+        {
+          "h": "文件上传失败",
+          "p": "检查格式与大小限制、文件是否损坏、网络是否正常；可先把内容复制为纯文本粘贴，或拆分文档。上传前确认已脱敏。"
+        },
+        {
+          "h": "对话内容过长",
+          "p": "开启新对话，把上一轮的结论摘要作为背景贴入；重要结论自行保存，避免依赖超长上下文。"
+        },
+        {
+          "h": "如何选择模型与是否买会员",
+          "p": "入门阶段用默认模型与免费版即可。只有当你明确遇到额度或能力限制、且该限制影响真实工作，再考虑升级。"
+        },
+        {
+          "h": "同一问题回答不同",
+          "p": "生成式模型本身具有随机性，措辞、上下文、模型版本不同都会影响结果。这正是必须复核的原因。"
+        }
+      ],
+      "resources": [
+        {
+          "type": "official",
+          "title": "OpenAI Help Center（常见问题与账号功能）",
+          "source": "OpenAI",
+          "author": "OpenAI",
+          "url": "https://help.openai.com/",
+          "duration": "按需查阅",
+          "why": "功能限制、文件上传、订阅等问题的权威答案入口，优先于二手教程。",
+          "goal": "学会用官方帮助中心自助排查",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "https://help.openai.com/",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        },
+        {
+          "type": "official",
+          "title": "DeepSeek 官方文档（中文）",
+          "source": "DeepSeek",
+          "author": "深度求索",
+          "url": "https://api-docs.deepseek.com/zh-cn/",
+          "duration": "按需查阅",
+          "why": "国内常用工具的官方说明，可核对产品能力与限制。",
+          "goal": "核对国内工具的产品说明",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "https://api-docs.deepseek.com/zh-cn/",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        },
+        {
+          "type": "official",
+          "title": "AI 概念简介（Microsoft Learn）",
+          "source": "Microsoft Learn",
+          "author": "Microsoft",
+          "url": "https://learn.microsoft.com/zh-cn/training/modules/get-started-ai-fundamentals/",
+          "duration": "约40分钟",
+          "why": "当问题源于对AI概念本身的误解时，回到基础模块复习比反复试错更有效。",
+          "goal": "回看基础概念以排除理解偏差",
+          "verified": "2026-12-09 HTTP 200",
+          "id": "https://learn.microsoft.com/zh-cn/training/modules/get-started-ai-fundamentals/",
+          "tier": "选学",
+          "timecode": "选学：按需要时观看或查阅"
+        }
+      ],
+      "requiredId": "openai-help-center",
+      "mustMin": 15,
+      "practice": "按本课步骤自查一次\"回答质量不高\"，记录改动提问前后的差异。",
+      "safetyNote": "排查过程中不要为测试而上传真实材料。"
+    }
+  ],
+  "faq": [
+    {
+      "q": "完全没有技术背景，能学会吗？",
+      "a": "能。L1专区只要求会使用浏览器、能打字和上传文件。按01到08的顺序学习，每课都有明确目标，不需要编程、数学或英文基础。"
+    },
+    {
+      "q": "要学多久？",
+      "a": "按卡片标注的时长，全部课程约4小时，可分多次完成。真正的学习发生在自己动手练习的阶段，建议每学一课就做一次实操。"
+    },
+    {
+      "q": "必须先购买会员或用付费工具吗？",
+      "a": "不需要。入门阶段免费版已足够完成本专区全部练习。是否升级取决于你的真实使用频率与具体需求。"
+    },
+    {
+      "q": "可以直接把案件材料传给AI吗？",
+      "a": "不可以。涉及客户身份、商业秘密、个人信息、证据原件、诉讼策略等材料，必须先依法授权或充分脱敏，并遵守所在机构的信息处理规则。详见第07课。"
+    },
+    {
+      "q": "AI给出的法条和判例能直接用吗？",
+      "a": "不能。一律回官方或权威数据库核对条文是否存在、条号是否准确、是否现行有效、引文是否与原文一致。AI生成的案例和引文可能完全虚构。"
+    },
+    {
+      "q": "学完L1之后学什么？",
+      "a": "本专区目前仅开放L1基础扫盲。法律AI实战、法律工程、Skill开发与智能体等进阶内容尚未建设，后续如开放会在本专区首页更新。"
+    },
+    {
+      "q": "只要授权或脱敏，就能把案件材料上传 AI 吗？",
+      "a": "不能简单作此理解。课程练习仅使用可公开使用的资料或虚构样本。实际办案材料能否输入 AI，须按适用规则及所在律所要求另行评估；本专区不提供\"授权或脱敏即可上传\"的结论。参见第 07 课《信息安全与使用边界》。"
+    }
+  ],
+  "safetyNote": "课程练习仅使用可公开使用的资料或虚构样本。实际办案材料能否输入 AI，须按适用规则及所在律所要求另行评估；本专区不提供\"授权或脱敏即可上传\"的结论。"
+}

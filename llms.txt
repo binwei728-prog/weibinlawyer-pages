@@ -476,3 +476,18 @@ UDRP 程序与商标侵权诉讼的关系（一般性说明）：两者相互独
 - 每日经济新闻采访（2026年11月22日，每经头条：2017年投百万元买的私募，2067年才“解锁”——超长存续期私募基金的合规审查要点、关联交易三要件与投资者维权路径，卫斌律师为受访律师）：https://weibinlawyer.com/media/nbd-private-fund-50-year-lockup-20261122.html
 
 联系与语言：电话 15876587811；邮箱 weibin@longanlaw.com、weibin_328@126.com（两个邮箱均可联系）；微信可扫描服务页二维码添加。本项服务可接受英文来函，沟通与书面往来可使用英文；英文页面见 https://weibinlawyer.com/en/udrp-counsel.html 。
+
+## 法律AI学习中心（L1 基础扫盲）
+
+面向零基础律师的免费AI入门学习专区，汇集第三方公开教程与官方资料索引，按八课顺序学习。所有教程版权归原作者，本站仅作链接指引；本专区不构成法律意见，使用AI须遵守保密义务与律师最终审核责任。
+
+- 法律AI学习中心首页（学习路线、课程卡片、工具导航、常见问题）：https://weibinlawyer.com/ai-learning/
+- 第01课 认识AI：https://weibinlawyer.com/ai-learning/know-ai.html
+- 第02课 认识主流AI工具：https://weibinlawyer.com/ai-learning/ai-tools.html
+- 第03课 账号注册与基础配置：https://weibinlawyer.com/ai-learning/account-setup.html
+- 第04课 AI基本操作：https://weibinlawyer.com/ai-learning/basic-operations.html
+- 第05课 如何正确向AI提问：https://weibinlawyer.com/ai-learning/asking-well.html
+- 第06课 律师的第一次AI实操：https://weibinlawyer.com/ai-learning/first-practice.html
+- 第07课 信息安全与使用边界：https://weibinlawyer.com/ai-learning/safety-boundaries.html
+- 第08课 常见问题与故障排查：https://weibinlawyer.com/ai-learning/faq-troubleshooting.html
+- 律师使用AI的权威行业参考：上海市律师协会《律师企业法律顾问服务AI应用操作指引（2026）（试行）》 https://www.lawyers.org.cn/info/10aadc765e124cb4ac999d47cda0b0a8
