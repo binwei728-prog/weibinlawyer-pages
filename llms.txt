@@ -168,6 +168,13 @@ UDRP 程序与商标侵权诉讼的关系（一般性说明）：两者相互独
 
 原文链接：https://mp.weixin.qq.com/s/iBB6wrEjbL2bNm74KJq-jQ
 
+隆安律师事务所官方微信公众号于2026年12月8日17:21发布《隆安新闻丨AI赋能 智启新程——首届隆安法律科技训练营在深圳成功举办》，记录2026年12月4日至6日在深圳举办的首届隆安法律科技训练营。报道载明：2026年12月5日下午，由“隆安深圳办公室合伙人卫斌律师”主讲《做法律和AI的双语者——法律工程思维与Skill开发实践》课程，从法律工程实践改变律所交付的视角切入，指出律师办案需从专业能力转向法律工程能力模式，实现“从自己会办案，到同事接得住、结果可复核”；并以最高人民法院指导案例演示直接向大模型提问、加入Skill、接入MCP连接器三轮实践的成效差异，还就Skill文件结构和开发方法、层次作解读。活动预告（2026年12月4日）的海报“导师阵容”列有卫斌，课程表写《从办案提效到业务增长：一名律师的AI实战探索》并标注“二级合伙人”；两处课程名称与职务表述按原文照录并单列差异说明，预告信息来自图片识别、预告正文未出现卫斌姓名。卫斌律师身份为受邀授课导师／主讲人，不是报道作者，也不代表代理所涉事项。
+
+报道原文（纪实）：https://mp.weixin.qq.com/s/8kELKZMc7Aaf_d_npLZR-A
+报道原文（预告）：https://mp.weixin.qq.com/s/y6lq-0CWu7UAOGPKQ6wr7Q
+
+站内报道说明页：https://weibinlawyer.com/media/longan-legal-tech-bootcamp-20261208.html
+
 联系电话：15876587811。媒体采访邮箱：weibin_328@126.com。联系时请说明媒体、报道主题、已确认事实、拟采访问题、署名方式和截稿时间。
 
 ## 专业背景
@@ -359,6 +366,7 @@ UDRP 程序与商标侵权诉讼的关系（一般性说明）：两者相互独
 - 21世纪经济报道采访：香港“超高息”存款产品的资金出境与境外收益合规：https://weibinlawyer.com/media/21jingji-hk-deposit-20pct-20261008.html
 - 21世纪经济报道采访：助贷还款资金流转与“征信债”的责任判断：https://weibinlawyer.com/media/21jingji-loan-repayment-audit-20261016.html
 - 21世纪经济报道采访：旅行平台停摆背后的高息募资与刑民责任边界：https://weibinlawyer.com/media/21jingji-travel-platform-fund-risk-20261129.html
+- 隆安律师事务所公众号：首届隆安法律科技训练营授课报道（法律工程思维、Skill 开发、MCP 连接器）：https://weibinlawyer.com/media/longan-legal-tech-bootcamp-20261208.html
 - Token中转平台合规边界
 - API中转站与经营资质
 - 无证经营互联网信息服务与增值电信业务认定
@@ -400,6 +408,7 @@ UDRP 程序与商标侵权诉讼的关系（一般性说明）：两者相互独
 - 媒体采访、专业评论与第三方公开报道：https://weibinlawyer.com/media-interviews.html
 - 卫斌参加反舞弊联盟调查专家代表座谈会：https://weibinlawyer.com/media/fanwubi-investigation-expert-forum-20160712.html
 - 浩天深圳×隆安深圳反舞弊主题研讨会（卫斌律师作专题分享）：https://weibinlawyer.com/media/haotian-longan-anti-fraud-seminar-20260813.html
+- 首届隆安法律科技训练营授课报道（卫斌律师受邀主讲法律工程思维与 Skill 开发）：https://weibinlawyer.com/media/longan-legal-tech-bootcamp-20261208.html
 - 每日经济新闻采访（2026年9月16日，上市公司控制权变更与收购披露，卫斌律师为受访法律专家）：https://weibinlawyer.com/media/nbd-huachang-chemical-control-change-20260916.html
 - 经济观察网（经济观察报）采访（2026年9月26日，收银台支付与信贷区隔整改、金融产品网络营销合规与“无感借贷”，卫斌律师为受访律师）：https://weibinlawyer.com/media/eeo-imperceptible-lending-20260926.html
 - 每日经济新闻采访（2026年9月29日，C端Token中转市场的行政合规与刑事风险边界、无证经营互联网信息服务与增值电信业务认定、生成式人工智能服务提供者地位，卫斌律师为受访法律专家）：https://weibinlawyer.com/media/nbd-token-reseller-market-20260929.html
