@@ -18,6 +18,62 @@
 
 主要方法包括从股权结构、交易安排、资金流向、关联关系和电子数据中重建事实，统筹商事诉讼、刑事辩护、刑事控告、财产保全和资产追偿路径。
 
+## 网站栏目（2026-12 V2 改版）
+
+首页（十屏信息架构：品牌定位、多重职业视角、代表性亲办案例、六个专业方向、六步办案方法、跨境争议解决、媒体与专业影响力、专业洞察、法律科技、联系与咨询）：https://weibinlawyer.com/
+
+关于卫斌律师：https://weibinlawyer.com/about-wei-bin.html
+
+专业领域总览（六个方向，每个方向说明何时联系、常见困难、具体服务、需提前准备的材料）：https://weibinlawyer.com/practices.html
+
+代表案例索引：https://weibinlawyer.com/cases/
+
+跨境争议解决专题（八类跨境事项、内地服务与境外律师协作的边界、一般处理顺序）：https://weibinlawyer.com/cross-border/
+
+办案方法专题（六步工作方法：还原交易结构与商业背景、重建事实时间线与证据体系、追踪资金流向及关联主体、识别责任主体与可执行财产、比较民事刑事及跨境程序方案、推进诉讼谈判与资产追回）：https://weibinlawyer.com/approach/
+
+专业洞察（按七个主题汇总文章、案例与公开报道：跨境争议与资产追回、企业反舞弊与刑事控告、金融投资纠纷、经济犯罪与刑民交叉、公司治理与商事争议、UDRP 与域名争议、法律科技与法律 AI）：https://weibinlawyer.com/insights/
+
+专业文章库：https://weibinlawyer.com/articles/
+
+法律科技（六个应用方向、法律 AI 学习中心、在线证券索赔智能筛选、首届隆安法律科技训练营）：https://weibinlawyer.com/legal-tech/
+
+媒体采访与公开报道：https://weibinlawyer.com/media-interviews.html
+
+研究与发表：https://weibinlawyer.com/research-publications.html
+
+联系咨询（电话、律所邮箱、个人邮箱、微信二维码；初步沟通与委托流程、利益冲突审查、首次咨询准备、常见问题）：https://weibinlawyer.com/contact/
+
+企业事项咨询提要：https://weibinlawyer.com/tools/enterprise-risk-intake.html ；UDRP 首轮信息：https://weibinlawyer.com/tools/udrp-intake.html
+
+## English website（英文站）
+
+英文首页：https://weibinlawyer.com/en/
+
+About Wei Bin：https://weibinlawyer.com/en/about.html
+
+Practice Areas：https://weibinlawyer.com/en/practice-areas.html
+
+Cross-border Dispute Resolution：https://weibinlawyer.com/en/cross-border-dispute-resolution.html
+
+Asset Tracing & Recovery：https://weibinlawyer.com/en/asset-tracing-recovery.html
+
+Corporate Fraud & Investigations：https://weibinlawyer.com/en/corporate-fraud-investigations.html
+
+Financial & Investment Disputes：https://weibinlawyer.com/en/financial-disputes.html
+
+Domain Name Disputes (UDRP)：https://weibinlawyer.com/en/domain-name-disputes.html
+
+Representative Matters：https://weibinlawyer.com/en/representative-matters.html
+
+Insights & Publications：https://weibinlawyer.com/en/insights.html
+
+For International Counsel（面向境外律所：四种委托模式、分工边界、典型委托事项、中国内地程序实务要点——送达、域外取证、公证认证与海牙认证、翻译、外国仲裁裁决与外国法院判决的承认与执行、跨境数据、刑事控告；费用与利益冲突审查）：https://weibinlawyer.com/en/for-international-counsel.html
+
+Contact：https://weibinlawyer.com/en/contact.html
+
+English UDRP hub：https://weibinlawyer.com/en/udrp.html ；UDRP Counsel：https://weibinlawyer.com/en/udrp-counsel.html
+
 ## 独立证券索赔智能筛选平台
 
 证券索赔智能筛选与案件数据库平台是独立品牌、独立站点的LegalTech产品，面向投资者提供匿名证券索赔初筛、公开项目查询、损失情景估算、材料清单和律师人工复核入口。产品第一步不强制注册、实名、填写手机号或上传交易流水。
