@@ -1983,3 +1983,16 @@ input::placeholder, textarea::placeholder { color: #8f8e89 !important; }
   background: var(--qc-surface-2) !important;
   border: 1px solid var(--qc-line) !important;
 }
+
+/* 2026-12-30 卡片文字贴边修正：article-row 改为深灰卡片后补齐左右内边距 */
+.article-row {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.article-row > span, .article-row > strong { overflow-wrap: anywhere; line-break: anywhere; }
+.featured-row { padding-left: 20px; }
+@media (max-width: 620px) {
+  .article-row { padding-left: 12px; padding-right: 12px; }
+  .featured-row { padding-left: 10px; }
+}
+html { scroll-padding-top: 84px; }
